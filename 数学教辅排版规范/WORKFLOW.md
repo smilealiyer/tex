@@ -26,9 +26,9 @@
       情景题/综合题/自编题 → 不标注
 
 第5步：选择题重新排版
-      行内排列 \hskip 2em，四个选项尽量放一行
-      禁用 \makebox、itemize、enumerate
-      验证: grep -c 'makebox\|itemize\|enumerate' $FILE
+      行内排列 \hfill，四个选项尽量放一行，均匀分布
+      禁用 \makebox、itemize、enumerate、\hskip
+      验证: grep -c 'makebox\|itemize\|enumerate\|hskip' $FILE
 
 第6步：解析风格化
       - 解析开头直接给答案（如 "A．"、"ACD．"）
@@ -54,7 +54,7 @@
 #!/bin/bash
 FILE=$1
 echo "=== amssymb ===" && grep -c "amssymb" "$FILE"
-echo "=== makebox/itemize/enumerate ===" && grep -c "\\makebox\|\\begin{itemize}\|\\begin{enumerate}" "$FILE"
+echo "=== makebox/itemize/enumerate/hskip ===" && grep -c "\\makebox\|\\begin{itemize}\|\\begin{enumerate}\|\\hskip" "$FILE"
 echo "=== analyse[] ===" && grep -n '\\begin{analyse}\[' "$FILE"
 echo "=== \implies inline ===" && grep -n '\$.*\\implies.*\$' "$FILE"
 echo "=== \therefore/\because ===" && grep -n '\\therefore\|\\because' "$FILE"
