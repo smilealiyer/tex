@@ -1,0 +1,699 @@
+\documentclass{jiangyi}
+\usepackage{tikz}
+\usetikzlibrary{shapes,positioning,calc}
+
+\begin{document}
+
+\section{复数核心知识点与题型}
+
+\begin{theorem}[标题=复数的概念, 难度=1.0, 章节=1]
+我们把形如 $a+b\mathrm{i}(a,b\in\mathbf{R})$ 的数叫复数，其中 $\mathrm{i}$ 叫做虚数单位，满足 $\mathrm{i}^{2}=-1$。复数通常用字母 $z$ 表示，即 $z=a+b\mathrm{i}(a,b\in\mathbf{R})$，其中 $a$ 与 $b$ 分别叫做复数 $z$ 的实部与虚部，记 $\operatorname{Re}(z)=a,\operatorname{Im}(z)=b$。全体复数构成的集合 $\mathbf{C}=\{a+b\mathrm{i}\mid a,b\in\mathbf{R}\}$ 叫做复数集。
+
+任取两个复数 $a+b\mathrm{i},c+d\mathrm{i}(a,b,c,d\in\mathbf{R})$，当且仅当 $a=c$ 且 $b=d$ 时，有 $a+b\mathrm{i}=c+d\mathrm{i}$。
+
+复数的分类：
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+复数 $z=a+b\mathrm{i}$ 的分类 & 满足条件（$a,b\in\mathbf{R}$） \\
+\hline
+$z$ 为实数 & $b=0$ \\
+\hline
+$z$ 为虚数 & $b\neq0$ \\
+\hline
+$z$ 为纯虚数 & $a=0$ 且 $b\neq0$ \\
+\hline
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\begin{theorem}[标题=复数的几何意义, 难度=1.5, 章节=1]
+用直角坐标系来表示复数的平面叫做复平面，在复平面内（$x$ 轴叫实轴，$y$ 轴叫虚轴。实轴上的点都表示实数；除原点外，虚轴上的点都表示纯虚数），复数 $z=a+b\mathrm{i}(a,b\in\mathbf{R})$ 与点 $Z(a,b)$ 一一对应。同时，复数集 $\mathbf{C}$ 中的数与复平面内以原点为起点的向量 $\overrightarrow{OZ}$ 亦建立一一对应的关系（实数 $0$ 与零向量对应）。
+
+向量 $\overrightarrow{OZ}$ 的模叫做复数 $z=a+b\mathrm{i}$ 的模或绝对值，记作 $|z|$ 或 $|a+b\mathrm{i}|$，$|z|=|a+b\mathrm{i}|=\sqrt{a^{2}+b^{2}}$。$|z|$ 的几何意义为：点 $Z(a,b)$ 到原点的距离。
+
+我们把两个实部相等、虚部互为相反数的复数称为共轭复数。虚部不等于 $0$ 的两个共轭复数也叫做共轭虚数。复数 $z$ 的共轭复数用 $\bar{z}$ 表示，即如果 $z=a+b\mathrm{i}$，那么 $\bar{z}=a-b\mathrm{i}$。
+\end{theorem}
+
+\begin{theorem}[标题=复数的四则运算, 难度=1.5, 章节=1]
+设 $z_{1}=a+b\mathrm{i},z_{2}=c+d\mathrm{i}(a,b,c,d\in\mathbf{R})$：
+
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+运算 & 法则 \\
+\hline
+加减法 & $z_{1}\pm z_{2}=(a\pm c)+(b\pm d)\mathrm{i}$ \\
+\hline
+乘法 & $z_{1}\cdot z_{2}=(ac-bd)+(bc+ad)\mathrm{i}$ \\
+\hline
+除法 & $\dfrac{z_{1}}{z_{2}}=\dfrac{(ac+bd)+(bc-ad)\mathrm{i}}{c^{2}+d^{2}}(c^{2}+d^{2}\neq0)$ \\
+\hline
+\end{tabular}
+\end{center}
+
+复数加、减法的几何意义：以复数 $z_{1},z_{2}$ 分别对应的向量 $\overrightarrow{OZ_{1}},\overrightarrow{OZ_{2}}$ 为邻边作平行四边形 $OZ_{1}ZZ_{2}$，对角线 $OZ$ 表示的向量 $\overrightarrow{OZ}$ 就是复数 $z_{1}+z_{2}$ 所对应的向量，而 $z_{1}-z_{2}$ 对应的向量是 $\overrightarrow{Z_{2}Z_{1}}$。若 $|z_{1}+z_{2}|=|z_{1}-z_{2}|$，则 $\overrightarrow{OZ_{1}}\perp\overrightarrow{OZ_{2}}$。
+
+如图所示,
+
+\begin{center}
+\includegraphics[scale=0.35]{images/a9fcd9fa-d35d-4399-8122-7bb13ed8a1c2-02_387_445_267_780}
+\end{center}
+\end{theorem}
+
+\begin{theorem}[标题=复数运算律与模及共轭性质, 难度=2.0, 章节=1]
+实数的全部运算律（加法和乘法的交换律、结合律、分配律及整数指数幂运算法则）都适用于复数。对于任意的 $z_{1},z_{2},z_{3}\in\mathbf{C}$，有
+\[
+z_{1}z_{2}=z_{2}z_{1},\quad (z_{1}z_{2})z_{3}=z_{1}(z_{2}z_{3}),\quad z_{1}(z_{2}+z_{3})=z_{1}z_{2}+z_{1}z_{3}.
+\]
+
+设 $z_{1},z_{2}$ 是非零复数：
+\[
+\begin{array}{l}
+|z_{1}z_{2}|=|z_{1}||z_{2}|,\quad \left|\dfrac{z_{1}}{z_{2}}\right|=\dfrac{|z_{1}|}{|z_{2}|},\\[4pt]
+z_{1}\overline{z_{1}}=|z_{1}|^{2}=|z_{1}^{2}|,\\[4pt]
+\operatorname{Re}(z_{1})=\dfrac{1}{2}(z_{1}+\overline{z_{1}}),\quad \operatorname{Im}(z_{1})=\dfrac{1}{2\mathrm{i}}(z_{1}-\overline{z_{1}}),\\[4pt]
+|\bar{z}_{1}|=|z_{1}|,\\[4pt]
+\overline{z_{1}+z_{2}}=\overline{z_{1}}+\overline{z_{2}},\quad \overline{z_{1}z_{2}}=\overline{z_{1}}\cdot\overline{z_{2}},\quad \overline{\left(\dfrac{z_{1}}{z_{2}}\right)}=\dfrac{\overline{z_{1}}}{\overline{z_{2}}},\\[4pt]
+|z_{1}+z_{2}|\leqslant|z_{1}|+|z_{2}|.
+\end{array}
+\]
+\end{theorem}
+
+\begin{theorem}[标题=一元二次方程求根公式与代数基本定理, 难度=2.0, 章节=1]
+在复数范围内，实系数一元二次方程 $ax^{2}+bx+c=0(a\neq0)$ 的求根公式为：
+\[
+\begin{cases}
+x=\dfrac{-b\pm\sqrt{b^{2}-4ac}}{2a}, & \Delta\geqslant0,\\[10pt]
+x=\dfrac{-b\pm\sqrt{-(b^{2}-4ac)}\mathrm{i}}{2a}, & \Delta<0.
+\end{cases}
+\]
+
+代数基本定理：任何一元 $n(n\in\mathbf{N}^{*})$ 次复系数多项式方程 $f(x)=0$ 至少有一个复数根。进而，一元 $n$ 次多项式方程有 $n$ 个复数根（重根按重数计）。
+\end{theorem}
+
+\begin{theorem}[标题=复数的三角表示与棣莫弗定理, 难度=2.5, 章节=1]
+任何一个复数 $z=a+b\mathrm{i}$ 都可以表示成 $r(\cos\theta+\mathrm{i}\sin\theta)$ 的形式，其中 $r$ 是模，$\theta$ 是辐角。辐角的主值规定在 $0\leqslant\theta<2\pi$ 范围内，记作 $\arg z$。
+
+复数三角形式的乘法运算：两个复数相乘，积的模等于各复数的模的积，积的辐角等于各复数的辐角的和，
+\[
+r_{1}(\cos\theta_{1}+\mathrm{i}\sin\theta_{1})\cdot r_{2}(\cos\theta_{2}+\mathrm{i}\sin\theta_{2})=r_{1}r_{2}\left[\cos(\theta_{1}+\theta_{2})+\mathrm{i}\sin(\theta_{1}+\theta_{2})\right].
+\]
+
+如图所示,
+
+\begin{center}
+\includegraphics[scale=0.35]{images/a9fcd9fa-d35d-4399-8122-7bb13ed8a1c2-10_546_517_1858_749}
+\end{center}
+
+复数三角形式的除法运算：
+\[
+\frac{r_{1}(\cos\theta_{1}+\mathrm{i}\sin\theta_{1})}{r_{2}(\cos\theta_{2}+\mathrm{i}\sin\theta_{2})}=\frac{r_{1}}{r_{2}}\left[\cos(\theta_{1}-\theta_{2})+\mathrm{i}\sin(\theta_{1}-\theta_{2})\right].
+\]
+
+棣莫弗（De Moivre）定理：若 $z=r(\cos\theta+\mathrm{i}\sin\theta),n\in\mathbf{N}^{*}$，则
+\[
+z^{n}=r^{n}(\cos n\theta+\mathrm{i}\sin n\theta).
+\]
+
+复数的 $n$ 次方根：已知 $z=r(\cos\theta+\mathrm{i}\sin\theta),r>0$，若 $\omega^{n}=z$，则
+\[
+\omega_{k}=\sqrt[n]{r}\left(\cos\frac{\theta+2k\pi}{n}+\mathrm{i}\sin\frac{\theta+2k\pi}{n}\right)(k=0,1,2,\cdots,n-1).
+\]
+
+$1$ 的 $3$ 次方根 $\omega_{k}(k=0,1,2)$ 的基本性质：
+\[
+\omega_{k}=\cos\frac{2k\pi}{3}+\mathrm{i}\sin\frac{2k\pi}{3},\quad \omega_{0}=1,\ \omega_{1}=-\frac{1}{2}+\frac{\sqrt{3}}{2}\mathrm{i},\ \omega_{2}=-\frac{1}{2}-\frac{\sqrt{3}}{2}\mathrm{i},
+\]
+$\omega_{1}$ 和 $\omega_{2}$ 互为共轭复数，$1+\omega_{k}+\omega_{k}^{2}=0(k=1,2)$。
+\end{theorem}
+
+\subsection{题型1：复数的概念与四则运算}
+
+\begin{example}[标题=纯虚数与模长相等求复数, 难度=2.0, 章节=1]
+若复数 $z$ 满足 $|z|=|z+2\mathrm{i}|$，且 $\dfrac{z}{2-z}$ 为纯虚数，则 $z=$ \underline{\qquad\qquad\qquad}.
+\end{example}
+
+\begin{analyse}
+设 $\dfrac{z}{2-z}=a\mathrm{i}(a\in\mathbf{R},a\neq0)$，则 $z=\dfrac{2a\mathrm{i}}{1+a\mathrm{i}}$，$z+2\mathrm{i}=\dfrac{-2a+(2a+2)\mathrm{i}}{1+a\mathrm{i}}$。
+由 $|z|=|z+2\mathrm{i}|$ 得 $2|a|=\sqrt{(-2a)^{2}+(2a+2)^{2}}$，解得 $a=-1$，故 $z=\dfrac{-2\mathrm{i}}{1-\mathrm{i}}=1-\mathrm{i}$。
+\end{analyse}
+
+\begin{example}[标题=复数加减法几何意义求差模, 难度=2.5, 章节=1]
+\textup{[2020·新课标II]}设复数 $z_{1},z_{2}$ 满足 $|z_{1}|=|z_{2}|=2,z_{1}+z_{2}=\sqrt{3}+\mathrm{i}$，则 $|z_{1}-z_{2}|=$ \underline{\qquad\qquad\qquad}.
+\end{example}
+
+\begin{analyse}
+如图所示,
+
+\begin{center}
+\includegraphics[scale=0.35]{images/a9fcd9fa-d35d-4399-8122-7bb13ed8a1c2-03_436_465_1237_793}
+\end{center}
+
+设复数 $z_{1},z_{2},z_{1}+z_{2}$ 在复平面内对应的点依次为 $Z_{1},Z_{2},Z$，四边形 $OZ_{1}ZZ_{2}$ 是平行四边形。
+由 $z_{1}+z_{2}=\sqrt{3}+\mathrm{i}$ 得 $|z_{1}+z_{2}|=2$，又 $|z_{1}|=|z_{2}|=2$，$\triangle OZ_{1}Z$ 是等边三角形，
+进而 $|z_{1}-z_{2}|=|Z_{1}Z_{2}|=2\times2\times\cos30^{\circ}=2\sqrt{3}$。
+\end{analyse}
+
+\begin{example}[标题=复数运算等式正确性判定, 难度=2.0, 章节=1]
+下列有关复数 $z_{1},z_{2}$ 的等式中错误的是 $(\qquad\quad)$
+
+A. $|z_{1}+z_{2}|=|z_{1}|+|z_{2}|$
+B. $\overline{z_{1}+z_{2}}=\overline{z_{1}}+\overline{z_{2}}$
+C. $\overline{z_{1}\cdot z_{2}}=\overline{z_{1}}\cdot\overline{z_{2}}$
+D. $|z_{1}\cdot z_{2}|=|z_{1}||z_{2}|$
+\end{example}
+
+\begin{analyse}
+设 $z_{1}=x_{1}+y_{1}\mathrm{i},z_{2}=x_{2}+y_{2}\mathrm{i}$。
+对于 A，令 $z_{1}=1,z_{2}=-1$，$|z_{1}+z_{2}|=0\neq2=|z_{1}|+|z_{2}|$，A 错误（事实上 $|z_{1}+z_{2}|\leqslant|z_{1}|+|z_{2}|$）；
+
+对于 B，$\overline{z_{1}+z_{2}}=(x_{1}+x_{2})-(y_{1}+y_{2})\mathrm{i}=\overline{z_{1}}+\overline{z_{2}}$，B 正确；
+
+对于 C，$\overline{z_{1}\cdot z_{2}}=(x_{1}x_{2}-y_{1}y_{2})-(x_{1}y_{2}+x_{2}y_{1})\mathrm{i}=\overline{z_{1}}\cdot\overline{z_{2}}$，C 正确；
+
+对于 D，$|z_{1}\cdot z_{2}|=\sqrt{x_{1}^{2}+y_{1}^{2}}\sqrt{x_{2}^{2}+y_{2}^{2}}=|z_{1}||z_{2}|$，D 正确。
+\end{analyse}
+
+\begin{example}[标题=多选-共轭复数平方与纯虚数判定, 难度=2.0, 章节=1]
+\textup{[多选]}已知复数 $z\neq0$，下列结论正确的有 $(\qquad\quad)$
+
+A. $\overline{z^{2}}=(\bar{z})^{2}$\hskip 2em B. $z\bar{z}=|z|^{2}$
+C. 若 $z^{2}=(\bar{z})^{2}$，则 $z$ 为纯虚数\hskip 2em D. 若 $z+\bar{z}=0$，则 $z$ 为纯虚数
+\end{example}
+
+\begin{analyse}
+设 $z=x+y\mathrm{i}(x,y\in\mathbf{R},x^{2}+y^{2}\neq0)$。
+对于 A，$\overline{z^{2}}=\overline{(x^{2}-y^{2})+2xy\mathrm{i}}=(x^{2}-y^{2})-2xy\mathrm{i}=(x-y\mathrm{i})^{2}=(\bar{z})^{2}$，A 正确；
+
+对于 B，$z\bar{z}=(x+y\mathrm{i})(x-y\mathrm{i})=x^{2}+y^{2}=|z|^{2}$，B 正确；
+
+对于 C，若 $z=1$，则 $z^{2}=1=(\bar{z})^{2}$，但 $z$ 不为纯虚数，C 错误；
+
+对于 D，$z+\bar{z}=2x=0$ 得 $x=0$，又 $x^{2}+y^{2}\neq0$，故 $y\neq0$，$z$ 为纯虚数，D 正确。
+\end{analyse}
+
+\begin{example}[标题=多选-复数模长与共轭基本性质, 难度=1.5, 章节=1]
+\textup{[多选]}设 $z,z_{1},z_{2}$ 是复数，则 $(\qquad\quad)$
+
+A. 若 $|z|=2$，则 $z^{2}=4$
+B. 若 $z_{1}=\overline{z_{2}}$，则 $z_{2}=\overline{z_{1}}$
+C. 若 $z_{2}\neq0$，则 $\left|\dfrac{z_{1}}{z_{2}}\right|=\dfrac{|z_{1}|}{|z_{2}|}$
+D. 若 $z+\bar{z}=0$，则 $z$ 为纯虚数
+\end{example}
+
+\begin{analyse}
+对于 A，取 $z=2\mathrm{i},|z|=2$，而 $z^{2}=-4$，A 错误；
+
+对于 B，设 $z_{1}=a+b\mathrm{i}$，由 $z_{1}=\overline{z_{2}}=a+b\mathrm{i}$ 得 $z_{2}=a-b\mathrm{i}=\overline{z_{1}}$，B 正确；
+
+对于 C，由复数模的性质知 $\left|\dfrac{z_{1}}{z_{2}}\right|=\dfrac{|z_{1}|}{|z_{2}|}$，C 正确；
+
+对于 D，设 $z=a+b\mathrm{i}$，$z+\bar{z}=2a=0$ 只能推出 $a=0$，若 $b=0$ 则 $z=0$ 不是纯虚数，D 错误（应加上 $z\neq0$）。
+\end{analyse}
+
+\begin{example}[标题=多选-复数乘法消去律与三角不等式, 难度=2.5, 章节=1]
+\textup{[多选]}设 $z,z_{1},z_{2}$ 为复数，$z_{1}\neq z_{2}$，下列命题中正确的是 $(\qquad\quad)$
+
+A. 若 $zz_{1}=zz_{2}$，则 $z=0$
+B. 若 $\overline{z_{1}}=z_{2}$，则 $|zz_{1}|=|zz_{2}|$
+C. 若 $|z_{1}-z_{2}|=|z_{1}+z_{2}|$，则 $z_{1}z_{2}=0$
+D. $|z_{1}+z_{2}|\leqslant|z_{1}|+|z_{2}|$
+\end{example}
+
+\begin{analyse}
+对于 A，$zz_{1}=zz_{2}$ 得 $z(z_{1}-z_{2})=0$，$z_{1}\neq z_{2}$ 故 $z=0$，A 正确；
+
+对于 B，$|zz_{1}|=|z||z_{1}|=|z||\overline{z_{1}}|=|z||z_{2}|=|zz_{2}|$，B 正确；
+
+对于 C，令 $z_{1}=1,z_{2}=\mathrm{i}$，$|z_{1}-z_{2}|=|z_{1}+z_{2}|=\sqrt{2}$，但 $z_{1}z_{2}=\mathrm{i}\neq0$，C 错误；
+
+对于 D，由复数加法几何意义，当两向量共线同向时等号成立，否则 $|z_{1}+z_{2}|<|z_{1}|+|z_{2}|$，D 正确。
+
+如图所示,
+
+\begin{center}
+\includegraphics[scale=0.35]{images/a9fcd9fa-d35d-4399-8122-7bb13ed8a1c2-05_370_307_341_451}
+\end{center}
+\end{analyse}
+
+\begin{example}[标题=单位模长复数方程与共轭, 难度=2.5, 章节=1]
+已知复数 $z_{1},z_{2}$ 的模长为 $1$，且 $z_{1}+z_{2}=z_{1}z_{2}$，则 $z_{1}+z_{2}$ 的值是 $(\qquad\quad)$
+
+A. $1$\hskip 2em B. $-1$\hskip 2em C. $\mathrm{i}$\hskip 2em D. $-\mathrm{i}$
+\end{example}
+
+\begin{analyse}
+由 $z_{1}\overline{z_{1}}=|z_{1}|^{2}=1,z_{2}\overline{z_{2}}=|z_{2}|^{2}=1$，及 $z_{1}+z_{2}=z_{1}z_{2}$，有
+\[
+\frac{1}{z_{1}}+\frac{1}{z_{2}}=1\implies \frac{\overline{z_{1}}}{z_{1}\overline{z_{1}}}+\frac{\overline{z_{2}}}{z_{2}\overline{z_{2}}}=1\implies \overline{z_{1}}+\overline{z_{2}}=1\implies \overline{\overline{z_{1}}+\overline{z_{2}}}=z_{1}+z_{2}=1.
+\]
+\end{analyse}
+
+\subsection{题型2：复数的几何意义}
+
+\begin{example}[标题=复平面上轨迹方程类型辨析, 难度=2.0, 章节=1]
+复数 $z=x+y\mathrm{i}(x,y\in\mathbf{R})$ 在复平面内对应点 $Z(x,y)$，则下列说法错误的是 $(\qquad\quad)$
+
+A. 若 $|z+1|=|z-1|$，则点 $Z$ 在直线上\hskip 2em B. 若 $|z+1|+|z-1|=2$，则点 $Z$ 在线段上
+C. 若 $|z+1|-|z-1|=2$，则点 $Z$ 在双曲线上\hskip 2em D. 若 $|x+1|=|z-1|$，则点 $Z$ 在抛物线上
+\end{example}
+
+\begin{analyse}
+对于 A，$|z+1|=|z-1|$ 表示到 $(-1,0)$ 和 $(1,0)$ 距离相等，轨迹为直线 $x=0$，A 正确；
+
+对于 B，$|z+1|+|z-1|=2$ 表示到 $A(-1,0)$ 与 $B(1,0)$ 距离和为 $2$，轨迹即为线段 $AB$，B 正确；
+
+对于 C，$|z+1|-|z-1|=2$ 表示到 $A(-1,0)$ 与 $B(1,0)$ 距离差为 $2$，轨迹是以 $A$ 为端点的射线，C 错误；
+
+对于 D，$|x+1|=|z-1|$ 整理得 $y^{2}=4x$，轨迹是抛物线，D 正确。
+\end{analyse}
+
+\begin{example}[标题=多选-复数等式与轨迹类型判定, 难度=2.5, 章节=1]
+\textup{[多选]}已知复数 $z,z_{1},z_{2}$，下列结论正确的有 $(\qquad\quad)$
+
+A. 若复数 $z$ 满足 $\dfrac{1}{z}\in\mathbf{R}$，则 $z\in\mathbf{R}$
+B. 若 $z_{1}\neq z_{2},z$ 满足 $zz_{1}=zz_{2}$，则 $z=0$
+C. 若 $|z_{1}+z_{2}|=|z_{1}-z_{2}|$，则 $z_{1}\cdot z_{2}=0$
+D. 若 $|z+2|+|z-2|=8$，则 $z$ 的轨迹是椭圆
+\end{example}
+
+\begin{analyse}
+对于 A，设 $z=a+b\mathrm{i}$，$\dfrac{1}{z}=\dfrac{a-b\mathrm{i}}{a^{2}+b^{2}}\in\mathbf{R}$ 得 $b=0$，$z\in\mathbf{R}$，A 正确；
+
+对于 B，$zz_{1}=zz_{2}$ 且 $z_{1}\neq z_{2}$ 得 $z=0$，B 正确；
+
+对于 C，$|z_{1}+z_{2}|=|z_{1}-z_{2}|$ 只能说明 $z_{1},z_{2}$ 对应的向量垂直，C 错误；
+
+对于 D，设 $F_{1}(-2,0),F_{2}(2,0)$，$|ZF_{1}|+|ZF_{2}|=8>4=|F_{1}F_{2}|$，符合椭圆定义，D 正确。
+\end{analyse}
+
+\begin{theorem}[标题=实系数方程虚根与椭圆几何量, 难度=3.0, 章节=1]
+\textup{[1984·全国]}设 $p\neq0$，实系数一元二次方程 $z^{2}-2pz+q=0$ 有两个虚数根 $z_{1},z_{2}$，再设 $z_{1},z_{2}$ 在复平面内的对应点是 $Z_{1},Z_{2}$，则以 $Z_{1},Z_{2}$ 为焦点且经过原点的椭圆的长轴长为 \underline{\qquad\qquad\qquad}.
+\end{theorem}
+
+\begin{analyse}
+$p,q$ 为实数，$p\neq0$，$z_{1},z_{2}$ 为虚数，$(-2p)^{2}-4q<0$ 得 $q>p^{2}>0$。$z_{1},z_{2}$ 为共轭复数，$Z_{1},Z_{2}$ 关于 $x$ 轴对称。
+短轴长 $2b=|z_{1}+z_{2}|=2|p|$，焦距 $2c=|z_{1}-z_{2}|=\sqrt{|(z_{1}+z_{2})^{2}-4z_{1}z_{2}|}=2\sqrt{q-p^{2}}$，
+长轴长 $2a=2\sqrt{b^{2}+c^{2}}=2\sqrt{q}$。
+\end{analyse}
+
+\subsection{题型3：方程的复数根}
+
+\begin{example}[标题=整数解约束下复数参数方程, 难度=2.5, 章节=1]
+\textup{[1992·湖南]}同时满足下列两个条件的复数 $z=$ \underline{\qquad\qquad\qquad}。
+
+(1) $z+\dfrac{10}{z}$ 是实数，且 $1<z+\dfrac{10}{z}\leqslant6$；(2) $z$ 的实部和虚部都是整数。
+\end{example}
+
+\begin{analyse}
+设 $z+\dfrac{10}{z}=t$，则 $z^{2}-tz+10=0$，$1<t\leqslant6$，$\Delta=t^{2}-40<0$，$z=\dfrac{t}{2}\pm\dfrac{\sqrt{40-t^{2}}}{2}\mathrm{i}$。
+因实部和虚部都是整数，$t=2$ 或 $t=6$，故 $z=1\pm3\mathrm{i}$ 或 $z=3\pm\mathrm{i}$，共 $4$ 个。
+\end{analyse}
+
+\begin{example}[标题=实系数方程虚根与参数确定, 难度=1.5, 章节=1]
+\textup{[2012·上海]}若 $1+\sqrt{2}\mathrm{i}$ 是关于 $x$ 的实系数方程 $x^{2}+bx+c=0$ 的一个复数根，则 $(\qquad\quad)$
+
+A. $b=2,c=3$\hskip 2em B. $b=2,c=-1$\hskip 2em C. $b=-2,c=-1$\hskip 2em D. $b=-2,c=3$
+\end{example}
+
+\begin{analyse}
+$1+\sqrt{2}\mathrm{i}$ 是根，则 $1-\sqrt{2}\mathrm{i}$ 也是根。由根与系数关系：
+\[
+\left\{\begin{array}{l}
+(1+\sqrt{2}\mathrm{i})+(1-\sqrt{2}\mathrm{i})=-b\\
+(1+\sqrt{2}\mathrm{i})(1-\sqrt{2}\mathrm{i})=c
+\end{array}\right.
+\implies
+\left\{\begin{array}{l}
+b=-2\\
+c=3
+\end{array}\right.
+\]
+\end{analyse}
+
+\begin{example}[标题=多选-方程复根性质综合, 难度=2.0, 章节=1]
+\textup{[多选]}已知 $\mathrm{i}$ 为虚数单位，复数 $z_{1},z_{2}$ 为方程 $x^{2}-2x+5=0$ 的两个根，则
+
+A. $|z_{1}|=|z_{2}|$
+B. $z_{1}\overline{z_{1}}=|z_{1}|^{2}$
+C. 复数 $z_{1}$ 在复平面上对应的点在第二象限
+D. $\dfrac{z_{1}}{z_{2}}\cdot\overline{\left(\dfrac{z_{1}}{z_{2}}\right)}=1$
+\end{example}
+
+\begin{analyse}
+解方程得 $x=1\pm2\mathrm{i}$，$z_{2}=\overline{z_{1}}$。
+对于 A，$|z_{1}|=|\overline{z_{1}}|=|z_{2}|$，A 正确；
+
+对于 B，对于任意复数 $z$，$z\bar{z}=|z|^{2}$ 恒成立，B 正确；
+
+对于 C，$z_{1}=1+2\mathrm{i}$ 在第一象限，$z_{1}=1-2\mathrm{i}$ 在第四象限，C 错误；
+
+对于 D，$\dfrac{z_{1}}{z_{2}}\cdot\overline{\left(\dfrac{z_{1}}{z_{2}}\right)}=\left|\dfrac{z_{1}}{z_{2}}\right|^{2}=1$，D 正确。
+\end{analyse}
+
+\begin{theorem}[标题=代数基本定理与根与系数关系, 难度=3.0, 章节=1]
+代数基本定理：任何一元 $n(n\in\mathbf{N}^{*})$ 次复系数多项式方程 $f(x)=0$ 至少有一个复数根。
+设实系数一元三次方程 $a_{3}x^{3}+a_{2}x^{2}+a_{1}x+a_{0}=0(a_{3}\neq0)$ 在复数集 $\mathbf{C}$ 内的根为 $x_{1},x_{2},x_{3}$，则根与系数的关系为：
+\[
+x_{1}+x_{2}+x_{3}=-\frac{a_{2}}{a_{3}},\quad x_{1}x_{2}+x_{1}x_{3}+x_{2}x_{3}=\frac{a_{1}}{a_{3}},\quad x_{1}x_{2}x_{3}=-\frac{a_{0}}{a_{3}}.
+\]
+
+利用上述方法：
+(1) 对于方程 $3x^{3}+2x^{2}-x+5=0$ 在复数集 $\mathbf{C}$ 内的根为 $x_{1},x_{2},x_{3}$，求 $x_{1}^{2}+x_{2}^{2}+x_{3}^{2}$ 的值；
+(2) 如果实系数一元四次方程在复数集 $\mathbf{C}$ 内的根为 $x_{1},x_{2},x_{3},x_{4}$，试找到根与系数之间的关系；
+(3) 已知函数 $g(x)=x^{3}+bx+2$，对于方程 $g(x)=k$ 在复数集 $\mathbf{C}$ 内的根为 $x_{1},x_{2},x_{3}$，当 $k\in[0,1]$ 时，求 $x_{1}^{3}+x_{2}^{3}+x_{3}^{3}$ 的最大值。
+\end{theorem}
+
+\begin{analyse}
+(1) $x_{1}+x_{2}+x_{3}=-\dfrac{2}{3}$，$x_{1}x_{2}+x_{1}x_{3}+x_{2}x_{3}=-\dfrac{1}{3}$，
+\[
+x_{1}^{2}+x_{2}^{2}+x_{3}^{2}=(x_{1}+x_{2}+x_{3})^{2}-2(x_{1}x_{2}+x_{1}x_{3}+x_{2}x_{3})=\frac{10}{9}.
+\]
+
+(2) 一元四次方程 $a_{4}x^{4}+a_{3}x^{3}+a_{2}x^{2}+a_{1}x+a_{0}=0$ 可改写为 $a_{4}(x-x_{1})(x-x_{2})(x-x_{3})(x-x_{4})=0$，
+展开得：
+\[
+\left\{\begin{array}{l}
+x_{1}+x_{2}+x_{3}+x_{4}=-\dfrac{a_{3}}{a_{4}}\\[6pt]
+x_{1}x_{2}+x_{1}x_{3}+x_{1}x_{4}+x_{2}x_{3}+x_{2}x_{4}+x_{3}x_{4}=\dfrac{a_{2}}{a_{4}}\\[6pt]
+x_{1}x_{2}x_{3}+x_{1}x_{2}x_{4}+x_{1}x_{3}x_{4}+x_{2}x_{3}x_{4}=-\dfrac{a_{1}}{a_{4}}\\[6pt]
+x_{1}x_{2}x_{3}x_{4}=\dfrac{a_{0}}{a_{4}}
+\end{array}\right.
+\]
+
+(3) $g(x)-k=0$ 即 $x^{3}+bx+(2-k)=0$，$x_{1}+x_{2}+x_{3}=0$，
+\[
+x_{1}^{3}+x_{2}^{3}+x_{3}^{3}=(k-2)-bx_{1}+(k-2)-bx_{2}+(k-2)-bx_{3}=3k-6,
+\]
+$k\in[0,1]$，故最大值为 $-3$。
+\end{analyse}
+
+\subsection{题型4：复数的三角表示与旋转}
+
+\begin{example}[标题=三角形式下的辐角主值计算, 难度=2.0, 章节=1]
+\textup{[2000·全国]}复数 $z=\dfrac{2\left(\cos\dfrac{5\pi}{6}+\mathrm{i}\sin\dfrac{5\pi}{6}\right)^{5}}{\sqrt{3}-\mathrm{i}}$ 的辐角主值为 \underline{\qquad\qquad\qquad}.
+\end{example}
+
+\begin{analyse}
+由棣莫弗定理，
+\[
+z=\frac{2\left(\cos\frac{25\pi}{6}+\mathrm{i}\sin\frac{25\pi}{6}\right)}{2\left(\cos\frac{11\pi}{6}+\mathrm{i}\sin\frac{11\pi}{6}\right)}=\cos\left(\frac{25\pi}{6}-\frac{11\pi}{6}\right)+\mathrm{i}\sin\left(\frac{25\pi}{6}-\frac{11\pi}{6}\right)=\cos\frac{7\pi}{3}+\mathrm{i}\sin\frac{7\pi}{3}=\cos\frac{\pi}{3}+\mathrm{i}\sin\frac{\pi}{3},
+\]
+辐角主值为 $\dfrac{\pi}{3}$。
+\end{analyse}
+
+\begin{example}[标题=复数三方根与三角形式转化, 难度=2.5, 章节=1]
+复数 $z$ 满足：$z^{3}=1+\mathrm{i}$，则 $z$ 可能取值为 $(\qquad\quad)$
+
+A. $\sqrt{2}\left(\cos\dfrac{\pi}{12}+\mathrm{i}\sin\dfrac{\pi}{12}\right)$
+B. $\sqrt{2}\left(\cos\dfrac{3\pi}{4}+\mathrm{i}\sin\dfrac{3\pi}{4}\right)$
+C. $\sqrt[6]{2}\left(\cos\dfrac{5\pi}{4}+\mathrm{i}\sin\dfrac{5\pi}{4}\right)$
+D. $\sqrt[6]{2}\left(\cos\dfrac{17\pi}{12}+\mathrm{i}\sin\dfrac{17\pi}{12}\right)$
+\end{example}
+
+\begin{analyse}
+设 $z=r(\cos\theta+\mathrm{i}\sin\theta)$，$z^{3}=1+\mathrm{i}=\sqrt{2}\left(\cos\dfrac{\pi}{4}+\mathrm{i}\sin\dfrac{\pi}{4}\right)=r^{3}(\cos3\theta+\mathrm{i}\sin3\theta)$，
+$r=\sqrt[6]{2}$，$3\theta=2k\pi+\dfrac{\pi}{4}(k=0,1,2)$，$\theta=\dfrac{2k\pi}{3}+\dfrac{\pi}{12}$。
+当 $k=2$ 时，$\theta=\dfrac{17\pi}{12}$，故选 D。
+\end{analyse}
+
+\begin{example}[标题=三角形式乘除混合运算, 难度=2.5, 章节=1]
+计算 $10\left(\cos\dfrac{\pi}{3}+\mathrm{i}\sin\dfrac{\pi}{3}\right)\div(-2\sqrt{3}+2\mathrm{i})\div(\sqrt{2}-\sqrt{2}\mathrm{i})$ 的结果是 \underline{\qquad\qquad\qquad}.
+\end{example}
+
+\begin{analyse}
+\[
+-2\sqrt{3}+2\mathrm{i}=-4\left[\cos\left(-\dfrac{\pi}{6}\right)+\mathrm{i}\sin\left(-\dfrac{\pi}{6}\right)\right],\quad \sqrt{2}-\sqrt{2}\mathrm{i}=2\left[\cos\left(-\dfrac{\pi}{4}\right)+\mathrm{i}\sin\left(-\dfrac{\pi}{4}\right)\right],
+\]
+\[
+\text{原式}=\dfrac{10}{-4\times2}\left[\cos\left(\dfrac{\pi}{3}+\dfrac{\pi}{6}+\dfrac{\pi}{4}\right)+\mathrm{i}\sin\left(\dfrac{\pi}{3}+\dfrac{\pi}{6}+\dfrac{\pi}{4}\right)\right]=-\dfrac{5}{4}\left(-\dfrac{\sqrt{2}}{2}+\dfrac{\sqrt{2}}{2}\mathrm{i}\right)=\dfrac{5\sqrt{2}}{8}-\dfrac{5\sqrt{2}}{8}\mathrm{i}.
+\]
+\end{analyse}
+
+\begin{example}[标题=三角形式下模与辐角的距离最值, 难度=3.0, 章节=1]
+\textup{[2023·上海]}已知 $z_{1},z_{2}\in\mathbf{C}$ 且 $z_{1}=\mathrm{i}\overline{z_{2}}$，（$\mathrm{i}$ 为虚数单位），满足 $|z_{1}-1|=1$，则 $|z_{1}-z_{2}|$ 的取值范围为 \underline{\qquad\qquad\qquad}.
+\end{example}
+
+\begin{analyse}
+设 $z_{1}-1=\cos\theta+\mathrm{i}\sin\theta$，则 $z_{1}=1+\cos\theta+\mathrm{i}\sin\theta$。由 $z_{1}=\mathrm{i}\cdot\overline{z_{2}}$ 得 $z_{2}=\sin\theta+\mathrm{i}(\cos\theta+1)$，
+\[
+|z_{1}-z_{2}|=\sqrt{(\cos\theta-\sin\theta+1)^{2}+(\sin\theta-\cos\theta-1)^{2}}=\sqrt{2}\left|\sqrt{2}\sin\left(\theta-\frac{\pi}{4}\right)-1\right|,
+\]
+当 $\sin\left(\theta-\dfrac{\pi}{4}\right)=\dfrac{\sqrt{2}}{2}$ 时取最小值 $0$；当 $\sin\left(\theta-\dfrac{\pi}{4}\right)=-1$ 时取最大值 $2+\sqrt{2}$。
+取值范围为 $[0,2+\sqrt{2}]$。
+\end{analyse}
+
+\begin{example}[标题=复数立方根三角形式求解, 难度=2.0, 章节=1]
+\textup{[1998·全国]}复数 $-\mathrm{i}$ 的一个立方根是 $\mathrm{i}$，它的另外两个立方根是 $(\qquad\quad)$
+
+A. $\dfrac{\sqrt{3}}{2}\pm\dfrac{1}{2}\mathrm{i}$
+B. $-\dfrac{\sqrt{3}}{2}\pm\dfrac{1}{2}\mathrm{i}$
+C. $\pm\dfrac{\sqrt{3}}{2}+\dfrac{1}{2}\mathrm{i}$
+D. $\pm\dfrac{\sqrt{3}}{2}-\dfrac{1}{2}\mathrm{i}$
+\end{example}
+
+\begin{analyse}
+$-\mathrm{i}=\cos\dfrac{3\pi}{2}+\mathrm{i}\sin\dfrac{3\pi}{2}$，其立方根为 $\cos\dfrac{2k\pi+\frac{3\pi}{2}}{3}+\mathrm{i}\sin\dfrac{2k\pi+\frac{3\pi}{2}}{3}(k=0,1,2)$，
+即 $\mathrm{i},-\dfrac{\sqrt{3}}{2}-\dfrac{1}{2}\mathrm{i},\dfrac{\sqrt{3}}{2}-\dfrac{1}{2}\mathrm{i}$。故选 D。
+\end{analyse}
+
+\begin{example}[标题=多选-方程x⁹=1的根与单位圆等分, 难度=2.0, 章节=1]
+\textup{[多选]}已知方程 $x^{n}=1$ 在复数范围内有 $n$ 个根，且这 $n$ 个根在复平面内对应的点 $n$ 等分单位圆。下列复数是方程 $x^{9}=1$ 的根的是 $(\qquad\quad)$
+
+A. $1$\hskip 2em B. $\mathrm{i}$
+C. $-\dfrac{1}{2}-\dfrac{\sqrt{3}}{2}\mathrm{i}$\hskip 2em D. $\cos40^{\circ}+\mathrm{i}\sin40^{\circ}$
+\end{example}
+
+\begin{analyse}
+方程 $x^{9}=1$ 的 $9$ 个根在复平面内 $9$ 等分单位圆，辐角依次为
+\[
+0^{\circ},40^{\circ},80^{\circ},120^{\circ},160^{\circ},200^{\circ},240^{\circ},280^{\circ},320^{\circ}.
+\]
+\[
+-\dfrac{1}{2}-\dfrac{\sqrt{3}}{2}\mathrm{i}=\cos240^{\circ}+\mathrm{i}\sin240^{\circ},
+\]
+$\cos40^{\circ}+\mathrm{i}\sin40^{\circ}$ 也是方程的根。故选 ACD。
+\end{analyse}
+
+\begin{example}[标题=等比中项条件下辐角与模长结合, 难度=3.0, 章节=1]
+\textup{[2003·广东]}已知复数 $z$ 的辐角为 $60^{\circ}$，且 $|z-1|$ 是 $|z|$ 和 $|z-2|$ 的等比中项，则 $|z|=$ \underline{\qquad\qquad\qquad}.
+\end{example}
+
+\begin{analyse}
+设 $z=r\left(\cos60^{\circ}+\sin60^{\circ}\mathrm{i}\right)$，$z+\bar{z}=r,z\bar{z}=r^{2}$。由 $|z-1|^{2}=|z|\cdot|z-2|$ 得
+$(z-1)(\bar{z}-1)=|z|\sqrt{(z-2)(\bar{z}-2)}$，即 $r^{2}-r+1=|r|\sqrt{r^{2}-2r+4}$，
+整理得 $r^{2}+2r-1=0$，解得 $r=\sqrt{2}-1$（$r=-\sqrt{2}-1$ 舍去），故 $|z|=\sqrt{2}-1$。
+\end{analyse}
+
+\begin{example}[标题=向量旋转与投影向量对应复数, 难度=3.0, 章节=1]
+在复平面内，把复数 $3-\sqrt{3}\mathrm{i}$ 对应的向量 $\boldsymbol{a}$ 按顺时针方向旋转 $\dfrac{\pi}{3}$，所得向量在 $\boldsymbol{a}$ 上的投影向量对应复数是 $(\qquad\quad)$
+
+A. $2\sqrt{3}-3\mathrm{i}$\hskip 2em B. $3-2\sqrt{3}\mathrm{i}$
+C. $\dfrac{\sqrt{3}-3\mathrm{i}}{2}$\hskip 2em D. $\dfrac{3-\sqrt{3}\mathrm{i}}{2}$
+\end{example}
+
+\begin{analyse}
+旋转后的复数：
+\[
+(3-\sqrt{3}\mathrm{i})\left[\cos\left(-\frac{\pi}{3}\right)+\mathrm{i}\sin\left(-\frac{\pi}{3}\right)\right]=(3-\sqrt{3}\mathrm{i})\left(\frac{1}{2}-\frac{\sqrt{3}}{2}\mathrm{i}\right)=-2\sqrt{3}\mathrm{i},
+\]
+旋转后向量 $\boldsymbol{b}=(0,-2\sqrt{3})$。$\boldsymbol{a}\cdot\boldsymbol{b}=6,|\boldsymbol{a}|=2\sqrt{3}$，
+投影向量 $\dfrac{\boldsymbol{a}\cdot\boldsymbol{b}}{|\boldsymbol{a}|}\cdot\dfrac{\boldsymbol{a}}{|\boldsymbol{a}|}=\dfrac{1}{2}\boldsymbol{a}=\left(\dfrac{3}{2},-\dfrac{\sqrt{3}}{2}\right)$，对应复数 $\dfrac{3}{2}-\dfrac{\sqrt{3}}{2}\mathrm{i}$。
+\end{analyse}
+
+\begin{example}[标题=旋转与三角恒等式变换, 难度=3.5, 章节=1]
+\textup{[2000·北京]}设复数 $z_{1}=2\sin\theta+\mathrm{i}\cos\theta\left(0<\theta<\dfrac{\pi}{2}\right)$ 在复平面上对应向量 $\overrightarrow{OZ_{1}}$，将 $\overrightarrow{OZ_{1}}$ 按顺时针方向旋转 $\dfrac{3}{4}\pi$ 后得到 $\overrightarrow{OZ_{2}}$，$\overrightarrow{OZ_{2}}$ 对应的复数为 $z_{2}=r(\cos\varphi+\mathrm{i}\sin\varphi)$，则 $\tan\varphi=(\qquad\quad)$
+
+A. $\dfrac{2\tan\theta+1}{2\tan\theta-1}$\hskip 2em B. $\dfrac{2\tan\theta-1}{2\tan\theta+1}$
+C. $\dfrac{1}{2\tan\theta+1}$\hskip 2em D. $\dfrac{1}{2\tan\theta-1}$
+\end{example}
+
+\begin{analyse}
+$z_{1}=2\sin\theta+\mathrm{i}\cos\theta$，其模 $\sqrt{1+3\sin^{2}\theta}$，设 $z_{1}=\sqrt{1+3\sin^{2}\theta}(\cos\beta+\mathrm{i}\sin\beta)$，其中 $\tan\beta=\dfrac{\cos\theta}{2\sin\theta}$。
+旋转后 $z_{2}=\sqrt{1+3\sin^{2}\theta}\left[\cos\left(\beta-\dfrac{3\pi}{4}\right)+\mathrm{i}\sin\left(\beta-\dfrac{3\pi}{4}\right)\right]$，
+\[
+\tan\varphi=\tan\left(\frac{5\pi}{4}+\beta\right)=\tan\left(\frac{\pi}{4}+\beta\right)=\frac{1+\tan\beta}{1-\tan\beta}=\frac{1+\frac{\cos\theta}{2\sin\theta}}{1-\frac{\cos\theta}{2\sin\theta}}=\frac{2\tan\theta+1}{2\tan\theta-1}.
+\]
+\end{analyse}
+
+\begin{example}[标题=多选-随机复数乘积的模长与辐角概率, 难度=4.0, 章节=1]
+\textup{[多选]}从 $0,1,\sqrt{3}$ 中随机选出两个不同的数字分别作为一个复数的实部和虚部，如此重复操作 $n$ 次，可得到 $n$ 个复数：$z_{1},z_{2}\cdots,z_{n}$，记 $X_{n}=z_{1}z_{2}\cdots z_{n}$。下列说法正确的有 $(\qquad\quad)$
+
+A. 不存在 $n$，使得 $|X_{n}|=2024$
+
+B. 若 $(X_{1})^{2024}$ 为实数，则 $X_{1}$ 的辐角可能为 $\dfrac{\pi}{6}$
+
+C. $|X_{4}|\leqslant4$ 的概率为 $\dfrac{11}{27}$
+
+D. $(X_{4})^{2}$ 为整数的概率为 $\dfrac{3}{8}$
+\end{example}
+
+\begin{analyse}
+从 $0,1,\sqrt{3}$ 中选两个不同数字作实部虚部，模长可能值为 $1,\sqrt{3},2$。
+对于 A，$|X_{n}|=r_{1}\cdots r_{n}=2024=2^{3}\times253$，$253$ 不是 $2$ 或 $3$ 的整数倍，故不存在，A 正确；
+
+对于 B，若 $X_{1}$ 辐角为 $\dfrac{\pi}{6}$，$(X_{1})^{2024}=2^{2024}\left(\cos\dfrac{2024\pi}{6}+\mathrm{i}\sin\dfrac{2024\pi}{6}\right)$ 不为实数，B 错误；
+
+对于 C，$|X_{4}|\leqslant4$ 要求模长取值满足约束，枚举计算概率为 $\dfrac{11}{27}$，C 正确；
+
+对于 D，考虑辐角组合使 $(X_{4})^{2}$ 为整数，概率为 $\dfrac{3}{8}$，D 正确。
+\end{analyse}
+
+\subsection{题型5：复数中的最值问题}
+
+\begin{example}[标题=三角形式下圆上点模长最大值, 难度=2.0, 章节=1]
+已知复数 $z_{0}=6\left(\cos\dfrac{11\pi}{6}+\mathrm{i}\sin\dfrac{11\pi}{6}\right)$，复数 $z$ 满足 $|z-z_{0}|=1$，则 $|z|$ 的最大值为 $(\qquad\quad)$
+
+A. $7$\hskip 2em B. $6$\hskip 2em C. $4\sqrt{3}$\hskip 2em D. $6\sqrt{3}$
+\end{example}
+
+\begin{analyse}
+$z_{0}=6\left(\cos\dfrac{11\pi}{6}+\mathrm{i}\sin\dfrac{11\pi}{6}\right)=3\sqrt{3}-3\mathrm{i}$，$|z-z_{0}|=1$ 表示以 $(3\sqrt{3},-3)$ 为圆心半径为 $1$ 的圆。
+圆心到原点距离为 $\sqrt{(3\sqrt{3})^{2}+(-3)^{2}}=6$，$|z|_{\max}=6+1=7$。
+\end{analyse}
+
+\begin{example}[标题=多选-复数共轭与模长不等式, 难度=2.5, 章节=1]
+\textup{[多选]}设复数 $z$ 的共轭复数为 $\bar{z}$，$\mathrm{i}$ 为虚数单位，则下列命题正确的是 $(\qquad\quad)$
+
+A. 若 $z\cdot\bar{z}=0$，则 $z=0$
+
+B. 若 $z-\bar{z}\in\mathbf{R}$，则 $z\in\mathbf{R}$
+
+C. 若 $z=\cos\dfrac{\pi}{5}+\mathrm{i}\sin\dfrac{2\pi}{5}$，则 $|z|=1$
+
+D. 若 $|z-1|=|z+1|$，则 $|z-1-\mathrm{i}|$ 的最小值是 $1$
+\end{example}
+
+\begin{analyse}
+设 $z=a+b\mathrm{i}$。
+对于 A，$z\cdot\bar{z}=|z|^{2}=0$ 即 $|z|=0$，$z=0$，A 正确；
+
+对于 B，$z-\bar{z}=2b\mathrm{i}\in\mathbf{R}$ 得 $b=0$，$z=a\in\mathbf{R}$，B 正确；
+
+对于 C，$|z|=\sqrt{\cos^{2}\dfrac{\pi}{5}+\sin^{2}\dfrac{2\pi}{5}}\neq1$，C 错误；
+
+对于 D，$|z-1|=|z+1|$ 表示 $Z$ 在 $y$ 轴上，$|z-1-\mathrm{i}|$ 表示 $y$ 轴上点到 $(1,1)$ 的距离，最小值为 $1$，D 正确。
+\end{analyse}
+
+\begin{example}[标题=多选-纯虚数与定比分圆上点距离最值, 难度=3.0, 章节=1]
+\textup{[多选]}已知复数 $z_{1},z_{2}$ 满足：$z_{1}$ 为纯虚数，$|z_{2}-1|=2|z_{2}-4|$，则
+
+A. $z_{1}^{2}=-|z_{1}|^{2}$
+
+B. $3\leqslant|z_{2}|\leqslant7$
+
+C. $|z_{1}-z_{2}|$ 的最小值为 $3$
+
+D. $|z_{1}-z_{2}+3\mathrm{i}|$ 的最小值为 $3$
+\end{example}
+
+\begin{analyse}
+设 $z_{1}=b\mathrm{i}(b\neq0)$，$z_{2}=m+n\mathrm{i}$。由 $|z_{2}-1|=2|z_{2}-4|$ 得 $(m-5)^{2}+n^{2}=4$，$z_{2}$ 轨迹是以 $(5,0)$ 为圆心半径为 $2$ 的圆。
+对于 A，$z_{1}^{2}=-b^{2}=-|z_{1}|^{2}$，A 正确；
+
+对于 B，圆上点模长范围 $3\leqslant|z_{2}|\leqslant7$，B 正确；
+
+对于 C，$z_{1}$ 在 $y$ 轴上（除去原点），$|z_{1}-z_{2}|$ 取值范围为 $(3,+\infty)$，无最小值，C 错误；
+
+对于 D，$|z_{1}-z_{2}+3\mathrm{i}|=|(b+3)\mathrm{i}-z_{2}|$，当 $b=-3$ 时取得最小值 $3$，D 正确。
+\end{analyse}
+
+\begin{example}[标题=多选-椭圆与圆上点距离最值, 难度=3.0, 章节=1]
+\textup{[多选]}已知复数 $z_{1},z_{2}$ 满足：$|z_{1}+\sqrt{3}|+|z_{1}-\sqrt{3}|=4$，$|z_{2}-2\mathrm{i}|=1$，则 $(\qquad\quad)$
+
+A. $|z_{2}|$ 的最小值是 $1$
+
+B. $|\overline{z_{1}}|$ 的最大值是 $2$
+
+C. $\left|\dfrac{z_{2}}{z_{1}}\right|$ 的最大值是 $3$
+
+D. $|z_{1}-z_{2}|$ 的最大值是 $4$
+\end{example}
+
+\begin{analyse}
+对于 A，$|z_{2}-2\mathrm{i}|=1$，$z_{2}$ 轨迹以 $C(0,2)$ 为圆心半径为 $1$，最小值为 $2-1=1$，A 正确；
+
+对于 B，$z_{1}$ 轨迹是以 $(-\sqrt{3},0)$ 和 $(\sqrt{3},0)$ 为焦点长轴为 $4$ 的椭圆，$|z_{1}|_{\max}=2$，B 正确；
+
+对于 C，$\left|\dfrac{z_{2}}{z_{1}}\right|=\dfrac{|z_{2}|}{|z_{1}|}$，$|z_{2}|_{\max}=3$，$|z_{1}|_{\min}=1$，故最大值为 $3$，C 正确；
+
+对于 D，$|z_{1}-z_{2}|$ 最大值为 $1+\dfrac{2\sqrt{21}}{3}$，D 错误。
+
+如图所示,
+
+\begin{center}
+\includegraphics[scale=0.35]{images/a9fcd9fa-d35d-4399-8122-7bb13ed8a1c2-17_411_434_1787_801}
+\end{center}
+\end{analyse}
+
+\begin{example}[标题=斜椭圆上动点到定点距离最值, 难度=3.5, 章节=1]
+已知复数 $z_{1},z_{2}$ 满足 $|z_{1}+\sqrt{3}-\mathrm{i}|+|z_{1}-\sqrt{3}+\mathrm{i}|=2\sqrt{5}$，$z_{2}=2+2\sqrt{3}\mathrm{i}$（其中 $\mathrm{i}$ 是虚数单位），则 $|z_{1}-z_{2}|$ 的最小值为 $(\qquad\quad)$
+
+A. $1$\hskip 2em B. $2$\hskip 2em C. $\sqrt{5}$\hskip 2em D. $3$
+\end{example}
+
+\begin{analyse}
+$z_{1}$ 轨迹是以 $F_{1}(-\sqrt{3},1),F_{2}(\sqrt{3},-1)$ 为焦点长轴 $2\sqrt{5}$ 的椭圆，长半轴 $a=\sqrt{5}$，半焦距 $c=2$，短半轴 $b=1$，
+长轴所在直线为 $y=-\dfrac{\sqrt{3}}{3}x$，短轴所在直线为 $y=\sqrt{3}x$。
+
+如图所示,
+
+\begin{center}
+\includegraphics[scale=0.35]{images/a9fcd9fa-d35d-4399-8122-7bb13ed8a1c2-18_494_496_383_760}
+\end{center}
+
+$Z_{2}$ 在 $y=\sqrt{3}x$ 上且 $|OZ_{2}|=4$，$|z_{1}-z_{2}|$ 最小时 $Z_{1}$ 为第一象限短轴端点，$|z_{1}-z_{2}|=|OZ_{2}|-1=3$。
+\end{analyse}
+
+\subsection{题型6：复数中的新定义}
+
+\begin{example}[标题=多选-复向量运算律与性质, 难度=2.5, 章节=1]
+\textup{[多选]}定义复向量 $\boldsymbol{a}=(z_{1},z_{2})(z_{1},z_{2}\in\mathbf{C})$，运算法则：$\boldsymbol{a}\pm\boldsymbol{b}=(z_{1}\pm z_{3},z_{2}\pm z_{4})$，$\boldsymbol{a}\cdot\boldsymbol{b}=z_{1}\overline{z_{3}}+z_{2}\overline{z_{4}}$，$|\boldsymbol{a}|=\sqrt{\boldsymbol{a}\cdot\boldsymbol{a}}$。
+
+A. 若 $\boldsymbol{a}=(\mathrm{i},1+\mathrm{i}),\boldsymbol{b}=(2,2-\mathrm{i})$，则 $\boldsymbol{a}\cdot\boldsymbol{b}=1+5\mathrm{i}$
+
+B. 若 $|\boldsymbol{a}|=0$，则 $\boldsymbol{a}=(0,0)$
+
+C. $\boldsymbol{a}\cdot\boldsymbol{b}=\boldsymbol{b}\cdot\boldsymbol{a}$
+
+D. $\boldsymbol{a}\cdot(\boldsymbol{b}+\boldsymbol{c})=\boldsymbol{a}\cdot\boldsymbol{b}+\boldsymbol{a}\cdot\boldsymbol{c}$
+\end{example}
+
+\begin{analyse}
+对于 A，$\boldsymbol{a}\cdot\boldsymbol{b}=z_{1}\overline{z_{3}}+z_{2}\overline{z_{4}}=2\mathrm{i}+(1+\mathrm{i})(2+\mathrm{i})=1+5\mathrm{i}$，A 正确；
+
+对于 B，$|\boldsymbol{a}|=0$ 得 $z_{1}\overline{z_{1}}+z_{2}\overline{z_{2}}=|z_{1}|^{2}+|z_{2}|^{2}=0$，$z_{1}=z_{2}=0$，B 正确；
+
+对于 C，$\boldsymbol{a}\cdot\boldsymbol{b}=z_{1}\overline{z_{3}}+z_{2}\overline{z_{4}}$ 与 $\boldsymbol{b}\cdot\boldsymbol{a}=z_{3}\overline{z_{1}}+z_{4}\overline{z_{2}}$ 不一定相等，C 错误；
+
+对于 D，设 $\boldsymbol{c}=(z_{5},z_{6})$，展开验证分配律成立，D 正确。
+\end{analyse}
+
+\begin{example}[标题=复向量三角不等式证明与平行条件, 难度=3.5, 章节=1]
+对于复向量 $\boldsymbol{\alpha}=(z_{1},z_{2}),\boldsymbol{\beta}=(z_{3},z_{4}),\lambda\in\mathbf{C}$，有如下运算法则：
+(1) $\boldsymbol{\alpha}\pm\boldsymbol{\beta}=(z_{1}\pm z_{3},z_{2}\pm z_{4})$；(2) $\lambda\boldsymbol{\alpha}=(\lambda z_{1},\lambda z_{2})$；(3) $\boldsymbol{\alpha}\cdot\boldsymbol{\beta}=z_{1}\overline{z_{3}}+z_{2}\overline{z_{4}}$；(4) $|\boldsymbol{\alpha}|=\sqrt{\boldsymbol{\alpha}\cdot\boldsymbol{\alpha}}$。
+
+(1) 设 $\boldsymbol{\alpha}=(1-\mathrm{i},\mathrm{i}),\boldsymbol{\beta}=(3,4)$，求 $\boldsymbol{\alpha}+\boldsymbol{\beta},\boldsymbol{\beta}\cdot\boldsymbol{\alpha},|\boldsymbol{\beta}|$；
+(2)(i) 已知对于任意平面向量 $\boldsymbol{a}=(x_{1},y_{1}),\boldsymbol{b}=(x_{2},y_{2})(x_{1},x_{2},y_{1},y_{2}\in\mathbf{R})$，$|\boldsymbol{a}\cdot\boldsymbol{b}|\leqslant|\boldsymbol{a}||\boldsymbol{b}|$ 成立，证明：对于复向量 $\boldsymbol{\alpha},\boldsymbol{\beta},|\boldsymbol{\alpha}\cdot\boldsymbol{\beta}|\leqslant|\boldsymbol{\alpha}||\boldsymbol{\beta}|$ 也成立；
+(ii) 当 $|\boldsymbol{\alpha}\cdot\boldsymbol{\beta}|=|\boldsymbol{\alpha}||\boldsymbol{\beta}|$ 时，称复向量 $\boldsymbol{\alpha}$ 与 $\boldsymbol{\beta}$ 平行。若 $\boldsymbol{\alpha}=(1+\mathrm{i},1-2\mathrm{i})$ 与 $\boldsymbol{\beta}=(\mathrm{i},z)$ 平行（$\mathrm{i}$ 为虚数单位，$z\in\mathbf{C}$），求复数 $z$。
+\end{example}
+
+\begin{analyse}
+(1) $\boldsymbol{\alpha}+\boldsymbol{\beta}=(4-\mathrm{i},4+\mathrm{i})$，$\boldsymbol{\beta}\cdot\boldsymbol{\alpha}=3\times(1+\mathrm{i})+4\times(-\mathrm{i})=3-\mathrm{i}$，$|\boldsymbol{\beta}|=\sqrt{\boldsymbol{\beta}\cdot\boldsymbol{\beta}}=5$。
+
+(2)(i) 设 $\boldsymbol{\alpha}=(z_{1},z_{2}),\boldsymbol{\beta}=(z_{3},z_{4})$，则
+\[
+|\boldsymbol{\alpha}\cdot\boldsymbol{\beta}|=|z_{1}\overline{z_{3}}+z_{2}\overline{z_{4}}|\leqslant|z_{1}\overline{z_{3}}|+|z_{2}\overline{z_{4}}|=|z_{1}||\overline{z_{3}}|+|z_{2}||\overline{z_{4}}|,
+\]
+由二维柯西不等式，
+\[
+|z_{1}||\overline{z_{3}}|+|z_{2}||\overline{z_{4}}|\leqslant\sqrt{|z_{1}|^{2}+|z_{2}|^{2}}\cdot\sqrt{|\overline{z_{3}}|^{2}+|\overline{z_{4}}|^{2}}=|\boldsymbol{\alpha}||\boldsymbol{\beta}|.
+\]
+
+(ii) 由等号条件，存在 $k\geqslant0$ 使 $z_{2}\overline{z_{4}}=kz_{1}\overline{z_{3}}$，且 $|z_{1}||\overline{z_{4}}|=|z_{2}||\overline{z_{3}}|$。由 $\boldsymbol{\alpha}=(1+\mathrm{i},1-2\mathrm{i}),\boldsymbol{\beta}=(\mathrm{i},z)$，
+得 $\bar{z}=k\left(\dfrac{3}{5}+\dfrac{1}{5}\mathrm{i}\right)$，$|\bar{z}|=\dfrac{\sqrt{10}}{2}$，解得 $k=\dfrac{5}{2}$，$\bar{z}=\dfrac{3}{2}+\dfrac{1}{2}\mathrm{i}$，$z=\dfrac{3}{2}-\dfrac{1}{2}\mathrm{i}$。
+\end{analyse}
+
+\end{document}
